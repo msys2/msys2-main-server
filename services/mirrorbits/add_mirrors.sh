@@ -31,10 +31,12 @@ mirrorbits add -http=https://mirrors.dotsrc.org/msys2/ -rsync=rsyncs://mirrors.d
 mirrorbits enable mirrors.dotsrc.org
 
 mirrorbits add -http=https://ftp.nluug.nl/pub/os/windows/msys2/builds/ -rsync=rsync://ftp.nluug.nl/msys2/builds/ ftp.nluug.nl
-mirrorbits enable ftp.nluug.nl
+# flaky (429s)
+#mirrorbits enable ftp.nluug.nl
 
 mirrorbits add -http=https://ftp2.osuosl.org/pub/msys2/ -rsync=rsync://rsync2.osuosl.org/msys2/ ftp2.osuosl.org
-mirrorbits enable ftp2.osuosl.org
+# flaky (timeouts)
+#mirrorbits enable ftp2.osuosl.org
 
 mirrorbits add -http=https://mirror.internet.asn.au/pub/msys2/ -rsync=rsync://mirror.internet.asn.au/msys2/ mirror.internet.asn.au
 mirrorbits enable mirror.internet.asn.au
