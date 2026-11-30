@@ -71,3 +71,6 @@ mirrorbits add -http=https://msys2-mirror.crueter.xyz/ -rsync=rsync://62.83.11.1
 #mirrorbits enable msys2-mirror.crueter.xyz
 KEY="Latitude" VALUE="48.20855" EDITOR=mirrorbits-edit-helper mirrorbits edit msys2-mirror.crueter.xyz
 KEY="Longitude" VALUE="16.37214 " EDITOR=mirrorbits-edit-helper mirrorbits edit msys2-mirror.crueter.xyz
+
+mirrorbits add -http=https://mirror.download.org/msys2/ -rsync=rsync://mirror.download.org/msys2/ mirror.download.org
+mirrorbits enable mirror.download.org
