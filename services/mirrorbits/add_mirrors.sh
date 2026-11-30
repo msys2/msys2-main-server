@@ -50,7 +50,8 @@ mirrorbits add -http=https://mirror.clarkson.edu/msys2/ -rsync=rsync://mirror.cl
 #mirrorbits enable mirror.clarkson.edu
 
 mirrorbits add -http=https://mirror.archlinux.tw/MSYS2/ -rsync=rsync://mirror.archlinux.tw/msys2/ mirror.archlinux.tw
-mirrorbits enable mirror.archlinux.tw
+# hardware issues https://github.com/msys2/msys2.github.io/issues/396#issuecomment-6730518676
+#mirrorbits enable mirror.archlinux.tw
 
 mirrorbits add -http=https://distrohub.kyiv.ua/msys2/ -rsync=rsync://distrohub.kyiv.ua/msys2/ distrohub.kyiv.ua
 mirrorbits enable distrohub.kyiv.ua
