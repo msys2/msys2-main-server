@@ -75,3 +75,6 @@ KEY="Longitude" VALUE="16.37214 " EDITOR=mirrorbits-edit-helper mirrorbits edit 
 
 mirrorbits add -http=https://mirror.download.org/msys2/ -rsync=rsync://mirror.download.org/msys2/ mirror.download.org
 mirrorbits enable mirror.download.org
+
+mirrorbits add -http=https://mirror.freedif.org/msys2/ -rsync=rsync://mirror.freedif.org/msys2/ mirror.freedif.org
+mirrorbits enable mirror.freedif.org
