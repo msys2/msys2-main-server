@@ -11,4 +11,4 @@ USER rsyncuser
 
 EXPOSE 873
 
-CMD ["/usr/bin/ionice", "-c", "3", "/usr/bin/rsync", "--verbose", "--no-detach", "--daemon", "--bwlimit=19531", "--config", "/etc/rsyncd.conf"]
+CMD ["/usr/bin/ionice", "-c", "3", "/usr/bin/rsync", "--verbose", "--no-detach", "--daemon", "--config", "/etc/rsyncd.conf"]
