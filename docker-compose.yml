@@ -149,6 +149,7 @@ services:
       - "traefik.http.routers.packages-secure.rule=Host(`packages.msys2.org`)"
       - "traefik.http.routers.packages-secure.tls=true"
       - "traefik.http.routers.packages-secure.tls.certresolver=le"
+      - "traefik.http.routers.packages-secure.tls.options=tls13@file"
       - "traefik.http.routers.packages-secure.middlewares=packages-headers,packages-compress"
       - "traefik.http.routers.packages-secure.entrypoints=web-secure"
     environment:
@@ -457,6 +458,7 @@ services:
       - "traefik.http.routers.autobuild-controller-secure.rule=Host(`autobuildcontroller.msys2.org`)"
       - "traefik.http.routers.autobuild-controller-secure.tls=true"
       - "traefik.http.routers.autobuild-controller-secure.tls.certresolver=le"
+      - "traefik.http.routers.autobuild-controller-secure.tls.options=tls13@file"
       - "traefik.http.routers.autobuild-controller-secure.middlewares=autobuild-controller-headers"
       - "traefik.http.routers.autobuild-controller-secure.entrypoints=web-secure"
     environment:
