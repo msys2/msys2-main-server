@@ -88,9 +88,10 @@ services:
       - "traefik.http.middlewares.stats-strip.stripprefix.prefixes=/stats"
       - "traefik.http.middlewares.stats-slash-redir.redirectregex.regex=^http(s?)://([^/]*)/stats($$|[?].*)"
       - "traefik.http.middlewares.stats-slash-redir.redirectregex.replacement=http$${1}://$${2}/stats/$${3}"
+      - "traefik.http.middlewares.stats-compress.compress=true"
       # http
       - "traefik.http.routers.stats.rule=Host(`repo.localhost`) && (Path(`/stats`) || PathPrefix(`/stats/`))"
-      - "traefik.http.routers.stats.middlewares=stats-slash-redir,stats-strip"
+      - "traefik.http.routers.stats.middlewares=stats-slash-redir,stats-strip,stats-compress"
       - "traefik.http.routers.stats.entrypoints=web"
     environment:
       VNSTAT_INTERFACE: enp0s31f6
