@@ -117,6 +117,7 @@ services:
       - "traefik.http.routers.stats-secure.rule=Host(`repo.msys2.org`) && (Path(`/stats`) || PathPrefix(`/stats/`))"
       - "traefik.http.routers.stats-secure.tls=true"
       - "traefik.http.routers.stats-secure.tls.certresolver=le"
+      - "traefik.http.routers.stats-secure.tls.options=compatible@file"
       - "traefik.http.routers.stats-secure.middlewares=stats-headers,stats-slash-redir,stats-strip"
       - "traefik.http.routers.stats-secure.entrypoints=web-secure"
     volumes:
@@ -149,7 +150,6 @@ services:
       - "traefik.http.routers.packages-secure.rule=Host(`packages.msys2.org`)"
       - "traefik.http.routers.packages-secure.tls=true"
       - "traefik.http.routers.packages-secure.tls.certresolver=le"
-      - "traefik.http.routers.packages-secure.tls.options=tls13@file"
       - "traefik.http.routers.packages-secure.middlewares=packages-headers,packages-compress"
       - "traefik.http.routers.packages-secure.entrypoints=web-secure"
     environment:
@@ -185,6 +185,7 @@ services:
       - "traefik.http.routers.homepage-secure.rule=Host(`msys2.org`) || Host(`msys2.com`) || Host(`www.msys2.com`) || Host(`msys2.net`) || Host(`www.msys2.net`)"
       - "traefik.http.routers.homepage-secure.tls=true"
       - "traefik.http.routers.homepage-secure.tls.certresolver=le"
+      - "traefik.http.routers.homepage-secure.tls.options=compatible@file"
       - "traefik.http.routers.homepage-secure.middlewares=homepage-headers,homepage-redir"
       - "traefik.http.routers.homepage-secure.entrypoints=web-secure"
     restart: unless-stopped
@@ -218,6 +219,7 @@ services:
       - "traefik.http.routers.mingw-w64-secure.rule=Host(`mingw-w64.org`) || Host(`mingw-w64.net`) || Host(`www.mingw-w64.net`)"
       - "traefik.http.routers.mingw-w64-secure.tls=true"
       - "traefik.http.routers.mingw-w64-secure.tls.certresolver=le"
+      - "traefik.http.routers.mingw-w64-secure.tls.options=compatible@file"
       - "traefik.http.routers.mingw-w64-secure.middlewares=mingw-w64-headers,mingw-w64-redir"
       - "traefik.http.routers.mingw-w64-secure.entrypoints=web-secure"
     restart: unless-stopped
@@ -257,6 +259,7 @@ services:
       - "traefik.http.routers.repo-secure.rule=Host(`repo.msys2.org`)"
       - "traefik.http.routers.repo-secure.tls=true"
       - "traefik.http.routers.repo-secure.tls.certresolver=le"
+      - "traefik.http.routers.repo-secure.tls.options=compatible@file"
       - "traefik.http.routers.repo-secure.middlewares=repo-headers,repo-legacy-mingw32-redir,repo-legacy-mingw64-redir"
       - "traefik.http.routers.repo-secure.entrypoints=web-secure"
     restart: unless-stopped
@@ -311,6 +314,7 @@ services:
       - "traefik.http.routers.staging-secure.rule=Host(`repo.msys2.org`) && (Path(`/staging`) || PathPrefix(`/staging/`))"
       - "traefik.http.routers.staging-secure.tls=true"
       - "traefik.http.routers.staging-secure.tls.certresolver=le"
+      - "traefik.http.routers.staging-secure.tls.options=compatible@file"
       - "traefik.http.routers.staging-secure.middlewares=staging-headers,staging-slash-redir,staging-strip"
       - "traefik.http.routers.staging-secure.entrypoints=web-secure"
     restart: unless-stopped
@@ -338,6 +342,7 @@ services:
       - "traefik.tcp.routers.rsync-ssl.entrypoints=rsync-ssl"
       - "traefik.tcp.routers.rsync-ssl.tls=true"
       - "traefik.tcp.routers.rsync-ssl.tls.certresolver=le"
+      - "traefik.tcp.routers.rsync-ssl.tls.options=compatible@file"
       - "traefik.tcp.services.rsync.loadbalancer.server.port=873"
       - "traefik.tcp.services.rsync.loadbalancer.proxyprotocol.version=2"
     restart: unless-stopped
@@ -431,6 +436,7 @@ services:
       - "traefik.http.routers.mirrorbits-secure.rule=Host(`mirror.msys2.org`)"
       - "traefik.http.routers.mirrorbits-secure.tls=true"
       - "traefik.http.routers.mirrorbits-secure.tls.certresolver=le"
+      - "traefik.http.routers.mirrorbits-secure.tls.options=compatible@file"
       - "traefik.http.routers.mirrorbits-secure.middlewares=mirrorbits-headers,mirrorbits-legacy-mingw32-redir,mirrorbits-legacy-mingw64-redir"
       - "traefik.http.routers.mirrorbits-secure.entrypoints=web-secure"
 
@@ -458,7 +464,6 @@ services:
       - "traefik.http.routers.autobuild-controller-secure.rule=Host(`autobuildcontroller.msys2.org`)"
       - "traefik.http.routers.autobuild-controller-secure.tls=true"
       - "traefik.http.routers.autobuild-controller-secure.tls.certresolver=le"
-      - "traefik.http.routers.autobuild-controller-secure.tls.options=tls13@file"
       - "traefik.http.routers.autobuild-controller-secure.middlewares=autobuild-controller-headers"
       - "traefik.http.routers.autobuild-controller-secure.entrypoints=web-secure"
     environment:
